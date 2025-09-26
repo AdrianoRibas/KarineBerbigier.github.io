@@ -1,0 +1,104 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Arial", sans-serif;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(to bottom, #6a85f1, #f3a8c8);
+  overflow: hidden; /* esconde neve fora da tela */
+}
+
+/* Neve */
+body::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 200%;
+  background-image: radial-gradient(white 1px, transparent 1px);
+  background-size: 50px 50px;
+  animation: snow 15s linear infinite;
+  opacity: 0.6;
+}
+
+@keyframes snow {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(50px); }
+}
+
+.card {
+  background: transparent;
+  text-align: center;
+  padding: 20px;
+  width: 350px;
+  position: relative;
+  z-index: 1; /* mantém acima da neve */
+}
+
+.card img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 15px;
+  border: 3px solid #fff;
+}
+
+.card h2 {
+  color: #fff;
+  margin-bottom: 5px;
+}
+
+.card p {
+  color: #f0f0f0;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+.links a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  color: #333;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 12px;
+  border-radius: 10px;
+  margin: 10px 0;
+  box-shadow: 2px 2px 6px rgba(0,0,0,0.2);
+  transition: transform 0.2s ease;
+}
+
+.links a:hover {
+  transform: scale(1.05);
+}
+
+.links a i {
+  margin-right: 8px;
+}
+
+.social {
+  margin-top: 25px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.social a {
+  color: #fff;
+  font-size: 22px;
+  transition: color 0.3s;
+}
+
+.social a:hover {
+  color: #ddd;
+}
